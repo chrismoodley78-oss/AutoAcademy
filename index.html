@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORAX - Forge Your Leadership Legacy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #fef3c7 0%, #ffedd5 50%, #fef3c7 100%);
+            min-height: 100vh;
+            color: #451a03;
+        }
+
+        /* Warm Professional Color Palette */
+        :root {
+            --warm-bg: #fef3c7;
+            --warm-card: #fffbeb;
+            --warm-border: #fde68a;
+            --warm-accent: #d97706;
+            --warm-dark: #78350f;
+            --warm-text: #451a03;
+            --warm-muted: #92400e;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--warm-card);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(120, 53, 15, 0.08);
+            border: 1px solid var(--warm-border);
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(120, 53, 15, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .card-warm {
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            border-radius: 20px;
+            padding: 24px;
+            border-left: 4px solid var(--warm-accent);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #d97706, #b45309);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #b45309, #92400e);
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--warm-accent);
+            color: var(--warm-accent);
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--warm-accent);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--warm-border);
+            color: var(--warm-text);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            background: var(--warm-border);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-gold {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+
+        .badge-warm {
+            background: #ffedd5;
+            color: #92400e;
+            border: 1px solid #fed7aa;
+        }
+
+        /* Progress Bar */
+        .progress-bar-container {
+            background: #fde68a;
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #d97706, #b45309);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-content {
+            background: var(--warm-card);
+            border-radius: 24px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 32px;
+            border: 1px solid var(--warm-border);
+        }
+
+        /* Form Elements */
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--warm-border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: white;
+            transition: all 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--warm-accent);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--warm-text);
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.3s ease;
+        }
+
+        /* Header */
+        .header {
+            background: var(--warm-card);
+            border-bottom: 1px solid var(--warm-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        /* Department Card */
+        .dept-card {
+            background: var(--warm-card);
+            border-radius: 20px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--warm-border);
+        }
+
+        .dept-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--warm-accent);
+            box-shadow: 0 12px 24px rgba(120, 53, 15, 0.1);
+        }
+
+        /* Scenario Card */
+        .scenario-card {
+            background: var(--warm-card);
+            border-radius: 16px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 4px solid var(--warm-accent);
+            margin-bottom: 16px;
+        }
+
+        .scenario-card:hover {
+            background: #fffbeb;
+            transform: translateX(4px);
+        }
+
+        /* Option Card */
+        .option-card {
+            padding: 16px;
+            border: 2px solid var(--warm-border);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 12px;
+        }
+
+        .option-card:hover {
+            border-color: var(--warm-accent);
+            background: #fffbeb;
+        }
+
+        .option-card.selected {
+            border-color: var(--warm-accent);
+            background: #fef3c7;
+        }
+
+        /* Timer */
+        .timer-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: conic-gradient(#d97706 0deg, #fde68a 0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timer-inner {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--warm-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--warm-accent);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #fde68a;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d97706;
+            border-radius: 4px;
+        }
+
+        /* Utility */
+        .text-center { text-align: center; }
+        .text-warm { color: var(--warm-accent); }
+        .mt-4 { margin-top: 16px; }
+        .mb-4 { margin-bottom: 16px; }
+        .mb-2 { margin-bottom: 8px; }
+        .flex { display: flex; }
+        .flex-between { display: flex; justify-content: space-between; align-items: center; }
+        .gap-4 { gap: 16px; }
+        .gap-2 { gap: 8px; }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        // =====================================================
+        // FORAX - Forge Your Leadership Legacy
+        // Complete Leadership Development Platform
+        // Single File - Ready to Deploy
+        // =====================================================
+
+        // Data Store
+        let users = JSON.parse(localStorage.getItem('forax_users')) || [
+            { id: '1', email: 'admin@forax.com', password: 'admin123', fullName: 'Thomas Forge', role: 'admin', department: 'Leadership', level: 'senior' },
+            { id: '2', email: 'sarah@dealership.com', password: 'password', fullName: 'Sarah Chen', role: 'user', department: 'New Vehicles', level: 'senior' },
+            { id: '3', email: 'marcus@dealership.com', password: 'password', fullName: 'Marcus Williams', role: 'user', department: 'Service', level: 'middle' }
+        ];
+
+        let currentUser = JSON.parse(localStorage.getItem('forax_current_user')) || null;
+        let currentView = 'home';
+        let selectedDepartment = null;
+        let selectedLevel = null;
+        let currentScenario = null;
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let timerInterval = null;
+        
+        // Progress tracking
+        let userProgress = JSON.parse(localStorage.getItem(`forax_progress_${currentUser?.id}`)) || {
+            completedScenarios: [],
+            scores: {},
+            totalScore: 0,
+            streak: 0
+        };
+
+        // =====================================================
+        // COMPREHENSIVE SCENARIO DATABASE
+        // =====================================================
+        
+        const scenariosDB = {
+            'New Vehicles': {
+                senior: [
+                    {
+                        id: 'nv_s1',
+                        title: 'The EV Market Disruption',
+                        description: 'Electric vehicles are transforming your market. Lead the charge or get left behind.',
+                        questions: [
+                            {
+                                text: 'EV inventory is growing while traditional vehicles slow. What is your strategic priority?',
+                                options: [
+                                    { text: 'Aggressively discount EVs to clear inventory quickly', isOptimal: false, reason: 'Discounting erodes brand value and long-term profitability. Short-term fixes create long-term problems.' },
+                                    { text: 'Train your sales team on EV technology and create an immersive experience center', isOptimal: true, reason: 'Education builds confidence. Confident salespeople create enthusiastic customers. This builds sustainable demand.' },
+                                    { text: 'Reduce EV orders and focus on traditional inventory', isOptimal: false, reason: 'Fighting market trends leads to obsolescence. Adapt or be left behind.' }
+                                ]
+                            },
+                            {
+                                text: 'A customer expresses range anxiety about switching to electric. How do you respond?',
+                                options: [
+                                    { text: 'Dismiss their concerns and focus on fuel savings', isOptimal: false, reason: 'Dismissing valid concerns destroys trust. Customers need to feel heard.' },
+                                    { text: 'Show real-world range data, map local charging stations, and offer an extended test drive', isOptimal: true, reason: 'Transparency and education build trust. Experience overcomes fear.' },
+                                    { text: 'Recommend they stick with traditional vehicles', isOptimal: false, reason: 'You just lost a future EV advocate and potential repeat customer.' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: 'nv_s2',
+                        title: 'The Aggressive Competitor',
+                        description: 'A new competitor has opened across the street with aggressive pricing and marketing.',
+                        questions: [
+                            {
+                                text: 'The competitor is undercutting your prices by R15,000 on similar models. What do you do?',
+                                options: [
+                                    { text: 'Match their prices immediately to stay competitive', isOptimal: false, reason: 'Price wars destroy industry profitability. You both lose.' },
+                                    { text: 'Differentiate on service quality, lifetime value, and customer experience', isOptimal: true, reason: 'Value beats price every time. Customers remember how you made them feel.' },
+                                    { text: 'Complain to the manufacturer about unfair competition', isOptimal: false, reason: 'Reactive complaining solves nothing. Focus on what you can control.' }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                middle: [
+                    {
+                        id: 'nv_m1',
+                        title: 'The Difficult Delivery',
+                        description: 'A customer is unhappy with a minor scratch on their new vehicle at delivery.',
+                        questions: [
+                            {
+                                text: 'The customer is visibly upset about a small scratch. What is your first action?',
+                                options: [
+                                    { text: 'Apologize, acknowledge their frustration, and immediately arrange for repair', isOptimal: true, reason: 'Acknowledgment and action show accountability. This customer will remember how you handled the problem.' },
+                                    { text: 'Explain that minor imperfections are normal and offer a small discount', isOptimal: false, reason: 'Minimizing their concern damages trust. Perfection is expected at delivery.' },
+                                    { text: 'Blame the transport company and say it is out of your control', isOptimal: false, reason: 'Deflecting blame makes you look unprofessional and uncaring.' }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            'Used Vehicles': {
+                senior: [
+                    {
+                        id: 'uv_s1',
+                        title: 'Inventory Optimization',
+                        description: 'Your used car inventory is aging and carrying costs are rising.',
+                        questions: [
+                            {
+                                text: 'You have 25 vehicles aged over 90 days. What is your strategic approach?',
+                                options: [
+                                    { text: 'Run a blanket discount across all aged inventory', isOptimal: false, reason: 'Across-the-board discounts hurt overall margin and train customers to wait for sales.' },
+                                    { text: 'Analyze each vehicle individually, create targeted promotions, and enhance online presence', isOptimal: true, reason: 'Strategic, data-driven decisions preserve value while moving inventory efficiently.' },
+                                    { text: 'Send all aged units to auction immediately', isOptimal: false, reason: 'Auction values are typically wholesale, sacrificing significant profit.' }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                middle: [
+                    {
+                        id: 'uv_m1',
+                        title: 'The Trade-In Negotiation',
+                        description: 'A customer wants significantly more for their trade than market value.',
+                        questions: [
+                            {
+                                text: 'The customer demands R40,000 above market value for their trade. How do you handle this?',
+                                options: [
+                                    { text: 'Show market data, explain the condition factors, and offer creative alternatives', isOptimal: true, reason: 'Transparency and education build trust while protecting your margins.' },
+                                    { text: 'Give them what they want to close the deal', isOptimal: false, reason: 'This creates a loss leader and sets a dangerous precedent for future negotiations.' },
+                                    { text: 'Refuse firmly and let them walk', isOptimal: false, reason: 'You lose the opportunity to build a relationship and future business.' }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            'Parts': {
+                senior: [
+                    {
+                        id: 'pt_s1',
+                        title: 'Supply Chain Disruption',
+                        description: 'A key supplier has production delays affecting critical parts.',
+                        questions: [
+                            {
+                                text: 'Critical parts are backordered for 6 weeks. What is your strategy?',
+                                options: [
+                                    { text: 'Diversify suppliers, build strategic safety stock, and communicate proactively with customers', isOptimal: true, reason: 'Proactive communication and strategic sourcing minimize disruption and maintain trust.' },
+                                    { text: 'Wait and hope the supplier resolves the issue quickly', isOptimal: false, reason: 'Hope is not a strategy. Reactive approaches damage service levels.' },
+                                    { text: 'Blame the supplier and tell customers to wait', isOptimal: false, reason: 'Blaming others damages your reputation and customer trust.' }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                middle: [
+                    {
+                        id: 'pt_m1',
+                        title: 'The Urgent Request',
+                        description: 'A loyal commercial customer needs a part today for a critical vehicle.',
+                        questions: [
+                            {
+                                text: 'The part is out of stock but your competitor has it. What do you do?',
+                                options: [
+                                    { text: 'Source from competitor, charge minimal markup, and deliver today', isOptimal: true, reason: 'Short-term sacrifice builds long-term loyalty. This customer will never forget how you helped.' },
+                                    { text: 'Tell the customer to wait 3 days for regular delivery', isOptimal: false, reason: 'You just lost a loyal customer to your competitor permanently.' },
+                                    { text: 'Charge a premium to source it urgently', isOptimal: false, reason: 'Price gouging in an emergency destroys trust and reputation.' }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            'Service': {
+                senior: [
+                    {
+                        id: 'sv_s1',
+                        title: 'Service Retention Crisis',
+                        description: 'Service department retention has dropped significantly over the past year.',
+                        questions: [
+                            {
+                                text: 'Customer retention is declining. What is your strategic priority?',
+                                options: [
+                                    { text: 'Invest in customer experience, loyalty programs, and technician training', isOptimal: true, reason: 'Addressing root causes creates sustainable growth and customer loyalty.' },
+                                    { text: 'Offer aggressive discount campaigns to bring customers back', isOptimal: false, reason: 'Discounts train customers to expect lower prices and erode long-term value.' },
+                                    { text: 'Blame the service advisors and increase performance pressure', isOptimal: false, reason: 'Blame culture destroys morale and makes problems worse.' }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                middle: [
+                    {
+                        id: 'sv_m1',
+                        title: 'The Additional Repair',
+                        description: 'Your technician discovers additional work needed during routine service.',
+                        questions: [
+                            {
+                                text: 'How do you present the additional repair to the customer?',
+                                options: [
+                                    { text: 'Show physical evidence, explain safety implications, and offer flexible timing', isOptimal: true, reason: 'Transparency with a safety focus builds trust. Customers appreciate honesty.' },
+                                    { text: 'Push for immediate repair to maximize the ticket', isOptimal: false, reason: 'Pressure selling damages trust and customer loyalty.' },
+                                    { text: 'Don\'t mention it to avoid customer conflict', isOptimal: false, reason: 'Withholding safety information is unethical and dangerous.' }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            'Financial Management': {
+                senior: [
+                    {
+                        id: 'fm_s1',
+                        title: 'Declining F&I Performance',
+                        description: 'F&I penetration has dropped significantly despite strong sales.',
+                        questions: [
+                            {
+                                text: 'What is your strategy to improve F&I performance sustainably?',
+                                options: [
+                                    { text: 'Implement comprehensive training, review processes, and align incentives with satisfaction', isOptimal: true, reason: 'Balanced, ethical approaches drive sustainable results and customer trust.' },
+                                    { text: 'Increase pressure on the sales team to sell more products', isOptimal: false, reason: 'Pressure without support creates resistance and customer complaints.' },
+                                    { text: 'Outsource F&I to a third-party provider', isOptimal: false, reason: 'You lose control, profit, and customer relationship quality.' }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                middle: [
+                    {
+                        id: 'fm_m1',
+                        title: 'The Credit Challenge',
+                        description: 'A customer with marginal credit needs financing for their vehicle.',
+                        questions: [
+                            {
+                                text: 'How do you help this customer get approved?',
+                                options: [
+                                    { text: 'Be transparent about options, work with multiple lenders, explore alternative structures', isOptimal: true, reason: 'Partnership approach builds loyalty and solves real problems.' },
+                                    { text: 'Turn them away to avoid the hassle', isOptimal: false, reason: 'You lose a customer and gain negative word-of-mouth.' },
+                                    { text: 'Push them toward a high-rate lender for maximum commission', isOptimal: false, reason: 'Unethical. Creates payment issues and destroys trust.' }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            'Business Management': {
+                senior: [
+                    {
+                        id: 'bm_s1',
+                        title: 'Talent Retention Crisis',
+                        description: 'Key managers are leaving for competitors despite competitive pay.',
+                        questions: [
+                            {
+                                text: 'What is your approach to improving retention?',
+                                options: [
+                                    { text: 'Conduct exit interviews, create development paths, and review culture', isOptimal: true, reason: 'Understanding root causes enables effective, lasting solutions.' },
+                                    { text: 'Match competitor offers reactively when people resign', isOptimal: false, reason: 'Reactive counter-offers don\'t address underlying issues.' },
+                                    { text: 'Blame market conditions and accept turnover as normal', isOptimal: false, reason: 'Avoidance doesn\'t solve problems. Great leaders take ownership.' }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                middle: [
+                    {
+                        id: 'bm_m1',
+                        title: 'Team Morale',
+                        description: 'Your team seems disengaged and productivity is declining.',
+                        questions: [
+                            {
+                                text: 'What is your first action to address low morale?',
+                                options: [
+                                    { text: 'Hold one-on-one meetings, listen actively, and ask for input on solutions', isOptimal: true, reason: 'Listening shows respect and uncovers real issues. People support what they help create.' },
+                                    { text: 'Set stricter performance targets to motivate the team', isOptimal: false, reason: 'Pressure without support worsens morale and increases turnover.' },
+                                    { text: 'Ignore it and hope it passes naturally', isOptimal: false, reason: 'Problems don\'t solve themselves. Leadership requires action.' }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // =====================================================
+        // HELPER FUNCTIONS
+        // =====================================================
+        
+        function saveProgress() {
+            localStorage.setItem(`forax_progress_${currentUser?.id}`, JSON.stringify(userProgress));
+        }
+
+        function calculateOverallProgress() {
+            const allScenarios = [];
+            for (const dept in scenariosDB) {
+                for (const level in scenariosDB[dept]) {
+                    allScenarios.push(...scenariosDB[dept][level]);
+                }
+            }
+            const completed = userProgress.completedScenarios?.length || 0;
+            const total = allScenarios.length;
+            const avgScore = userProgress.totalScore / (completed || 1);
+            return { completed, total, percent: Math.round((completed / total) * 100) || 0, avgScore: Math.round(avgScore) || 0 };
+        }
+
+        // =====================================================
+        // RENDER FUNCTIONS
+        // =====================================================
+        
+        function render() {
+            const app = document.getElementById('app');
+            
+            if (!currentUser) {
+                app.innerHTML = renderLogin();
+                attachLoginEvents();
+            } else if (currentUser.role === 'admin') {
+                app.innerHTML = renderAdmin();
+                attachAdminEvents();
+            } else if (currentView === 'home') {
+                app.innerHTML = renderHome();
+                attachHomeEvents();
+            } else if (currentView === 'department') {
+                app.innerHTML = renderDepartment();
+                attachDepartmentEvents();
+            } else if (currentView === 'scenario') {
+                app.innerHTML = renderScenarioList();
+                attachScenarioListEvents();
+            } else if (currentView === 'question') {
+                app.innerHTML = renderQuestion();
+                attachQuestionEvents();
+            } else if (currentView === 'results') {
+                app.innerHTML = renderResults();
+                attachResultsEvents();
+            }
+        }
+
+        function renderLogin() {
+            return `
+                <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;">
+                    <div style="max-width: 450px; width: 100%; background: #fffbeb; border-radius: 32px; padding: 48px; border: 1px solid #fde68a; box-shadow: 0 20px 40px rgba(120,53,15,0.1);">
+                        <div style="text-align: center; margin-bottom: 40px;">
+                            <div style="font-size: 4rem; margin-bottom: 8px;">🏛️</div>
+                            <h1 style="font-size: 3rem; font-weight: 700; background: linear-gradient(135deg, #d97706, #b45309); -webkit-background-clip: text; background-clip: text; color: transparent;">FORAX</h1>
+                            <p style="color: #92400e; margin-top: 8px;">Forge Your Leadership Legacy</p>
+                            <p style="color: #b45309; font-size: 0.85rem; margin-top: 16px; font-style: italic;">"Great leaders are forged, not born."</p>
+                        </div>
+                        
+                        <div id="login-error" style="display: none; background: #fee2e2; color: #dc2626; padding: 12px; border-radius: 12px; margin-bottom: 20px; text-align: center;"></div>
+                        
+                        <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+                            <button id="login-tab" class="btn-primary" style="flex: 1;">Sign In</button>
+                            <button id="register-tab" class="btn-secondary" style="flex: 1;">Create Account</button>
+                        </div>
+                        
+                        <div id="login-form">
+                            <div style="margin-bottom: 16px;">
+                                <label>Email Address</label>
+                                <input type="email" id="login-email" placeholder="admin@forax.com" value="admin@forax.com">
+                            </div>
+                            <div style="margin-bottom: 24px;">
+                                <label>Password</label>
+                                <input type="password" id="login-password" placeholder="••••••••" value="admin123">
+                            </div>
+                            <button id="login-btn" class="btn-primary" style="width: 100%;">Begin Your Journey →</button>
+                        </div>
+                        
+                        <div id="register-form" style="display: none;">
+                            <div style="margin-bottom: 16px;">
+                                <label>Full Name</label>
+                                <input type="text" id="reg-name" placeholder="Your full name">
+                            </div>
+                            <div style="margin-bottom: 16px;">
+                                <label>Email Address</label>
+                                <input type="email" id="reg-email" placeholder="your@email.com">
+                            </div>
+                            <div style="margin-bottom: 16px;">
+                                <label>Password</label>
+                                <input type="password" id="reg-password" placeholder="Create a password">
+                            </div>
+                            <div style="margin-bottom: 16px;">
+                                <label>Department</label>
+                                <select id="reg-dept">
+                                    <option value="">Select Department</option>
+                                    <option value="New Vehicles">New Vehicles</option>
+                                    <option value="Used Vehicles">Used Vehicles</option>
+                                    <option value="Parts">Parts</option>
+                                    <option value="Service">Service</option>
+                                    <option value="Financial Management">Financial Management</option>
+                                    <option value="Business Management">Business Management</option>
+                                </select>
+                            </div>
+                            <div style="margin-bottom: 24px;">
+                                <label>Leadership Level</label>
+                                <select id="reg-level">
+                                    <option value="">Select Level</option>
+                                    <option value="middle">Middle Management</option>
+                                    <option value="senior">Senior Management</option>
+                                </select>
+                            </div>
+                            <button id="register-btn" class="btn-primary" style="width: 100%;">Start Your Journey →</button>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 32px; padding-top: 24px; border-top: 1px solid #fde68a;">
+                            <p style="color: #b45309; font-size: 0.75rem;">Demo Credentials:</p>
+                            <p style="color: #92400e; font-size: 0.7rem;">admin@forax.com / admin123</p>
+                            <p style="color: #92400e; font-size: 0.7rem;">sarah@dealership.com / password</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHome() {
+            const departments = [
+                { name: 'New Vehicles', icon: '🚗', description: 'Master modern sales strategies and lead the EV transition' },
+                { name: 'Used Vehicles', icon: '🚙', description: 'Optimize inventory turnover and maximize margins' },
+                { name: 'Parts', icon: '🔧', description: 'Build supply chain excellence and customer trust' },
+                { name: 'Service', icon: '🛠️', description: 'Create loyalty through exceptional service experiences' },
+                { name: 'Financial Management', icon: '💰', description: 'Drive profitability and ethical F&I excellence' },
+                { name: 'Business Management', icon: '📊', description: 'Lead teams, shape culture, and drive results' }
+            ];
+            
+            const progress = calculateOverallProgress();
+            
+            return `
+                <div class="header" style="padding: 16px 0;">
+                    <div class="container">
+                        <div class="flex-between">
+                            <div>
+                                <h1 style="font-size: 1.8rem; font-weight: 700; background: linear-gradient(135deg, #d97706, #b45309); -webkit-background-clip: text; background-clip: text; color: transparent;">FORAX</h1>
+                                <p style="font-size: 0.8rem; color: #92400e;">Forge Your Leadership Legacy</p>
+                            </div>
+                            <div class="flex gap-4" style="align-items: center;">
+                                <div style="text-align: right;">
+                                    <p style="font-weight: 600; color: #451a03;">${currentUser.fullName}</p>
+                                    <p style="font-size: 0.75rem; color: #b45309;">${currentUser.level === 'senior' ? 'Senior Management' : 'Middle Management'} • ${currentUser.department}</p>
+                                </div>
+                                ${currentUser.role === 'admin' ? '<button id="admin-btn" class="btn-outline">Admin</button>' : ''}
+                                <button id="logout-btn" class="btn-outline">Sign Out</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="container" style="padding-top: 32px;">
+                    <!-- Welcome Section -->
+                    <div class="card-warm" style="margin-bottom: 32px; text-align: center;">
+                        <p style="color: #b45309; font-size: 0.85rem; margin-bottom: 8px;">Welcome back</p>
+                        <h2 style="font-size: 1.8rem; color: #451a03;">Forge your path, ${currentUser.fullName.split(' ')[0]}</h2>
+                        <p style="color: #92400e; margin-top: 8px;">Every scenario you complete shapes the leader you're becoming.</p>
+                    </div>
+                    
+                    <!-- Progress Section -->
+                    <div class="card" style="margin-bottom: 32px;">
+                        <div class="flex-between" style="margin-bottom: 16px;">
+                            <h3 style="color: #451a03;">Your Forging Journey</h3>
+                            <span class="badge-gold">Level: Apprentice</span>
+                        </div>
+                        <div class="progress-bar-container" style="margin-bottom: 16px;">
+                            <div class="progress-bar" style="width: ${progress.percent}%"></div>
+                        </div>
+                        <div class="flex-between" style="font-size: 0.85rem; color: #92400e;">
+                            <span>📚 ${progress.completed}/${progress.total} scenarios</span>
+                            <span>🏆 ${progress.avgScore}% average score</span>
+                            <span>⭐ ${userProgress.streak || 0} day streak</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Quote -->
+                    <div style="text-align: center; margin-bottom: 32px; padding: 20px; background: #fffbeb; border-radius: 60px;">
+                        <p style="font-style: italic; color: #78350f;">"The strongest steel is forged in the hottest fire. Every challenge you face today is shaping the leader you'll become tomorrow."</p>
+                    </div>
+                    
+                    <!-- Departments -->
+                    <h3 style="color: #451a03; margin-bottom: 20px; font-size: 1.5rem;">Choose Your Path</h3>
+                    <div class="grid">
+                        ${departments.map(dept => `
+                            <div class="dept-card" data-dept="${dept.name}">
+                                <div style="font-size: 2.5rem; margin-bottom: 12px;">${dept.icon}</div>
+                                <h4 style="color: #d97706; margin-bottom: 8px;">${dept.name}</h4>
+                                <p style="color: #92400e; font-size: 0.85rem; margin-bottom: 16px;">${dept.description}</p>
+                                <div style="display: flex; gap: 8px;">
+                                    <span class="badge-warm" data-dept="${dept.name}" data-level="middle">Middle Management</span>
+                                    <span class="badge-warm" data-dept="${dept.name}" data-level="senior">Senior Management</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderDepartment() {
+            const deptScenarios = scenariosDB[selectedDepartment]?.[selectedLevel] || [];
+            const deptIcons = { 'New Vehicles': '🚗', 'Used Vehicles': '🚙', 'Parts': '🔧', 'Service': '🛠️', 'Financial Management': '💰', 'Business Management': '📊' };
+            
+            return `
+                <div class="header" style="padding: 16px 0;">
+                    <div class="container">
+                        <div class="flex-between">
+                            <button id="back-home" class="btn-outline" style="padding: 8px 20px;">← Back</button>
+                            <h1 style="font-size: 1.5rem; background: linear-gradient(135deg, #d97706, #b45309); -webkit-background-clip: text; background-clip: text; color: transparent;">FORAX</h1>
+                            <div style="width: 80px;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="container" style="padding-top: 32px;">
+                    <div style="text-align: center; margin-bottom: 32px;">
+                        <div style="font-size: 3rem;">${deptIcons[selectedDepartment] || '📚'}</div>
+                        <h1 style="color: #451a03; font-size: 2rem;">${selectedDepartment}</h1>
+                        <p style="color: #b45309;">${selectedLevel === 'senior' ? 'Senior Management' : 'Middle Management'} Track</p>
+                    </div>
+                    
+                    <div style="max-width: 800px; margin: 0 auto;">
+                        ${deptScenarios.map((scenario, idx) => `
+                            <div class="scenario-card" data-scenario-idx="${idx}">
+                                <div class="flex-between">
+                                    <div>
+                                        <h4 style="color: #d97706; margin-bottom: 8px;">${scenario.title}</h4>
+                                        <p style="color: #92400e; font-size: 0.85rem;">${scenario.description}</p>
+                                        <div style="display: flex; gap: 16px; margin-top: 12px;">
+                                            <span class="badge-gold">📋 ${scenario.questions.length} questions</span>
+                                            <span class="badge-gold">⏱️ 20 seconds each</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn-primary start-scenario" data-scenario-idx="${idx}" style="padding: 8px 20px;">Start →</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                        ${deptScenarios.length === 0 ? '<div style="text-align: center; padding: 60px; color: #92400e;">More scenarios coming soon. Check back for new challenges!</div>' : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderScenarioList() {
+            if (!currentScenario) return '<div style="text-align: center; padding: 60px;">Loading...</div>';
+            
+            return `
+                <div class="header" style="padding: 16px 0;">
+                    <div class="container">
+                        <div class="flex-between">
+                            <button id="back-dept" class="btn-outline" style="padding: 8px 20px;">← Back</button>
+                            <h1 style="font-size: 1.5rem; background: linear-gradient(135deg, #d97706, #b45309); -webkit-background-clip: text; background-clip: text; color: transparent;">FORAX</h1>
+                            <div style="width: 80px;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="container" style="padding-top: 32px;">
+                    <div class="card" style="max-width: 800px; margin: 0 auto;">
+                        <div style="text-align: center; margin-bottom: 24px;">
+                            <div style="font-size: 2rem;">🔥</div>
+                            <h2 style="color: #d97706;">${currentScenario.title}</h2>
+                            <p style="color: #92400e; margin-top: 8px;">${currentScenario.description}</p>
+                        </div>
+                        
+                        <div class="card-warm" style="margin-bottom: 24px;">
+                            <p style="font-weight: 500; margin-bottom: 12px;">What to expect:</p>
+                            <ul style="list-style: none; color: #92400e;">
+                                <li style="margin-bottom: 8px;">📋 ${currentScenario.questions.length} questions to answer</li>
+                                <li style="margin-bottom: 8px;">⏱️ 20 seconds per question — trust your instincts</li>
+                                <li style="margin-bottom: 8px;">🎯 96% score required to pass</li>
+                                <li>💡 After each question, you'll see why the optimal answer is best</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <button id="begin-scenario" class="btn-primary" style="padding: 12px 40px;">Begin the Forge →</button>
+                            <p style="font-size: 0.7rem; color: #b45309; margin-top: 12px;">Once started, you cannot go back. Each answer is final.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderQuestion() {
+            const question = currentScenario.questions[currentQuestionIndex];
+            const progress = ((currentQuestionIndex + 1) / currentScenario.questions.length) * 100;
+            
+            return `
+                <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(135deg, #fef3c7, #ffedd5);">
+                    <div style="max-width: 700px; width: 100%; background: #fffbeb; border-radius: 32px; padding: 40px; border: 1px solid #fde68a;">
+                        <div style="text-align: center; margin-bottom: 32px;">
+                            <div style="width: 80px; height: 80px; margin: 0 auto; position: relative;">
+                                <svg width="80" height="80" viewBox="0 0 80 80">
+                                    <circle cx="40" cy="40" r="36" fill="none" stroke="#fde68a" stroke-width="4"/>
+                                    <circle id="timer-svg" cx="40" cy="40" r="36" fill="none" stroke="#d97706" stroke-width="4" stroke-dasharray="226" stroke-dashoffset="0" transform="rotate(-90 40 40)"/>
+                                </svg>
+                                <div id="timer-text" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 1.5rem; font-weight: bold; color: #d97706;">20</div>
+                            </div>
+                            <div style="margin-top: 12px;">
+                                <span class="badge-gold">Question ${currentQuestionIndex + 1} of ${currentScenario.questions.length}</span>
+                                <div class="progress-bar-container" style="margin-top: 12px;">
+                                    <div class="progress-bar" style="width: ${progress}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h3 style="color: #451a03; font-size: 1.3rem; margin-bottom: 32px; line-height: 1.4;">${question.text}</h3>
+                        
+                        <div id="options-container">
+                            ${question.options.map((opt, idx) => `
+                                <div class="option-card" data-opt-idx="${idx}" data-opt-text="${opt.text.replace(/"/g, '&quot;')}" data-opt-optimal="${opt.isOptimal}" data-opt-reason="${opt.reason.replace(/"/g, '&quot;')}">
+                                    <div style="display: flex; gap: 12px;">
+                                        <div style="width: 28px; height: 28px; border-radius: 50%; background: #fde68a; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #b45309;">${String.fromCharCode(65 + idx)}</div>
+                                        <span style="color: #451a03;">${opt.text}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderResults() {
+            const totalWeight = userAnswers.reduce((sum, a) => sum + (a.weight || 0), 0);
+            const maxWeight = userAnswers.length * 100;
+            const score = Math.round((totalWeight / maxWeight) * 100);
+            const passed = score >= 96;
+            
+            return `
+                <div class="container" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;">
+                    <div style="max-width: 700px; width: 100%; background: #fffbeb; border-radius: 32px; padding: 40px; border: 1px solid #fde68a;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 4rem;">${passed ? '🏆' : '📚'}</div>
+                            <h2 style="color: ${passed ? '#b45309' : '#92400e'}; font-size: 2rem; margin: 16px 0;">${passed ? 'Victory!' : 'Growth Opportunity'}</h2>
+                            <div style="font-size: 3rem; font-weight: bold; color: #d97706;">${score}%</div>
+                            <p style="color: #92400e;">Required: 96% to pass</p>
+                        </div>
+                        
+                        <div style="margin: 32px 0;">
+                            <h3 style="color: #d97706; margin-bottom: 16px;">Wisdom from Optimized Answers</h3>
+                            ${currentScenario.questions.map((q, idx) => {
+                                const optimal = q.options.find(o => o.isOptimal);
+                                const userAnswer = userAnswers[idx];
+                                return `
+                                    <div style="background: #fef3c7; padding: 16px; border-radius: 16px; margin-bottom: 16px;">
+                                        <p style="font-weight: 600; color: #451a03; margin-bottom: 8px;">Q${idx + 1}: ${q.text}</p>
+                                        <p style="color: #b45309; font-size: 0.9rem;">✓ ${optimal.text}</p>
+                                        <p style="color: #92400e; font-size: 0.8rem; margin-top: 4px;">💡 ${optimal.reason}</p>
+                                        ${userAnswer && !userAnswer.isOptimal ? `<p style="color: #b45309; margin-top: 8px;">⚠️ Your choice: ${userAnswer.text}</p>` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                        
+                        <textarea id="reflection" rows="3" placeholder="Your reflection... What did you learn? How will you apply this?" style="width: 100%; margin-bottom: 16px;"></textarea>
+                        
+                        <div style="display: flex; gap: 16px;">
+                            <button id="continue-btn" class="btn-primary" style="flex: 1;">Continue Journey →</button>
+                            <button id="retry-btn" class="btn-secondary" style="flex: 1;">Retry Scenario</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAdmin() {
+            const allUsers = users.filter(u => u.role !== 'admin');
+            const allScenarios = [];
+            for (const dept in scenariosDB) {
+                for (const level in scenariosDB[dept]) {
+                    scenariosDB[dept][level].forEach(s => {
+                        allScenarios.push({ ...s, department: dept, level: level });
+                    });
+                }
+            }
+            
+            return `
+                <div class="header" style="padding: 16px 0;">
+                    <div class="container">
+                        <div class="flex-between">
+                            <h1 style="font-size: 1.5rem; background: linear-gradient(135deg, #d97706, #b45309); -webkit-background-clip: text; background-clip: text; color: transparent;">FORAX ADMIN</h1>
+                            <button id="admin-exit" class="btn-outline">Exit Admin</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="container" style="padding: 32px 0;">
+                    <div style="display: grid; grid-template-columns: 250px 1fr; gap: 24px;">
+                        <div style="background: #fffbeb; border-radius: 20px; padding: 20px; border: 1px solid #fde68a;">
+                            <div class="admin-nav" data-tab="users" style="padding: 12px; border-radius: 12px; cursor: pointer; margin-bottom: 8px;">👥 Manage Users</div>
+                            <div class="admin-nav" data-tab="scenarios" style="padding: 12px; border-radius: 12px; cursor: pointer; margin-bottom: 8px;">📋 Manage Scenarios</div>
+                            <div class="admin-nav" data-tab="add" style="padding: 12px; border-radius: 12px; cursor: pointer;">➕ Add Scenario</div>
+                        </div>
+                        
+                        <div id="admin-content">
+                            <div id="users-panel">
+                                <h3 style="color: #451a03; margin-bottom: 16px;">Users</h3>
+                                ${allUsers.map(u => `
+                                    <div style="background: #fffbeb; padding: 16px; border-radius: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #fde68a;">
+                                        <div>
+                                            <strong style="color: #451a03;">${u.fullName}</strong><br>
+                                            <span style="color: #92400e; font-size: 0.8rem;">${u.email} | ${u.department} | ${u.level}</span>
+                                        </div>
+                                        <button class="delete-user btn-outline" data-user-id="${u.id}" style="padding: 6px 16px; background: #fee2e2; border-color: #fecaca;">Delete</button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            
+                            <div id="scenarios-panel" style="display: none;">
+                                <h3 style="color: #451a03; margin-bottom: 16px;">Scenarios</h3>
+                                ${allScenarios.map(s => `
+                                    <div style="background: #fffbeb; padding: 16px; border-radius: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #fde68a;">
+                                        <div>
+                                            <strong style="color: #451a03;">${s.title}</strong><br>
+                                            <span style="color: #92400e; font-size: 0.8rem;">${s.department} - ${s.level} | ${s.questions.length} questions</span>
+                                        </div>
+                                        <button class="delete-scenario btn-outline" data-dept="${s.department}" data-level="${s.level}" data-title="${s.title}" style="padding: 6px 16px; background: #fee2e2; border-color: #fecaca;">Delete</button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            
+                            <div id="add-panel" style="display: none;">
+                                <h3 style="color: #451a03; margin-bottom: 16px;">Add New Scenario</h3>
+                                <input type="text" id="new-title" placeholder="Scenario Title" style="margin-bottom: 12px;">
+                                <textarea id="new-desc" rows="3" placeholder="Scenario Description" style="margin-bottom: 12px;"></textarea>
+                                <select id="new-dept" style="margin-bottom: 12px;">
+                                    <option value="New Vehicles">New Vehicles</option>
+                                    <option value="Used Vehicles">Used Vehicles</option>
+                                    <option value="Parts">Parts</option>
+                                    <option value="Service">Service</option>
+                                    <option value="Financial Management">Financial Management</option>
+                                    <option value="Business Management">Business Management</option>
+                                </select>
+                                <select id="new-level" style="margin-bottom: 12px;">
+                                    <option value="senior">Senior Management</option>
+                                    <option value="middle">Middle Management</option>
+                                </select>
+                                <div id="questions-list"></div>
+                                <button id="add-question" class="btn-secondary" style="width: 100%; margin: 12px 0;">+ Add Question</button>
+                                <button id="save-scenario" class="btn-primary" style="width: 100%;">Save Scenario</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =====================================================
+        // EVENT HANDLERS
+        // =====================================================
+        
+        let activeTimer = null;
+        
+        function attachLoginEvents() {
+            document.getElementById('login-tab')?.addEventListener('click', () => {
+                document.getElementById('login-form').style.display = 'block';
+                document.getElementById('register-form').style.display = 'none';
+            });
+            document.getElementById('register-tab')?.addEventListener('click', () => {
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('register-form').style.display = 'block';
+            });
+            document.getElementById('login-btn')?.addEventListener('click', () => {
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                const user = users.find(u => u.email === email && u.password === password);
+                if (user) {
+                    currentUser = user;
+                    localStorage.setItem('forax_current_user', JSON.stringify(user));
+                    userProgress = JSON.parse(localStorage.getItem(`forax_progress_${user.id}`)) || { completedScenarios: [], scores: {}, totalScore: 0, streak: 0 };
+                    render();
+                } else {
+                    const errorDiv = document.getElementById('login-error');
+                    errorDiv.textContent = 'Invalid email or password';
+                    errorDiv.style.display = 'block';
+                }
+            });
+            document.getElementById('register-btn')?.addEventListener('click', () => {
+                const newUser = {
+                    id: Date.now().toString(),
+                    email: document.getElementById('reg-email').value,
+                    password: document.getElementById('reg-password').value,
+                    fullName: document.getElementById('reg-name').value,
+                    role: 'user',
+                    department: document.getElementById('reg-dept').value,
+                    level: document.getElementById('reg-level').value
+                };
+                if (newUser.email && newUser.password && newUser.fullName && newUser.department && newUser.level) {
+                    users.push(newUser);
+                    localStorage.setItem('forax_users', JSON.stringify(users));
+                    alert('Account created! Please login.');
+                    document.getElementById('login-tab').click();
+                } else {
+                    alert('Please fill all fields');
+                }
+            });
+        }
+
+        function attachHomeEvents() {
+            document.getElementById('logout-btn')?.addEventListener('click', () => {
+                currentUser = null;
+                localStorage.removeItem('forax_current_user');
+                render();
+            });
+            document.getElementById('admin-btn')?.addEventListener('click', () => {
+                render();
+            });
+            document.querySelectorAll('.badge-warm').forEach(badge => {
+                badge.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    selectedDepartment = badge.getAttribute('data-dept');
+                    selectedLevel = badge.getAttribute('data-level');
+                    currentView = 'department';
+                    render();
+                });
+            });
+            document.querySelectorAll('.dept-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (!e.target.classList.contains('badge-warm')) {
+                        selectedDepartment = card.getAttribute('data-dept');
+                        selectedLevel = currentUser.level;
+                        currentView = 'department';
+                        render();
+                    }
+                });
+            });
+        }
+
+        function attachDepartmentEvents() {
+            document.getElementById('back-home')?.addEventListener('click', () => {
+                currentView = 'home';
+                render();
+            });
+            document.querySelectorAll('.start-scenario').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const idx = parseInt(btn.getAttribute('data-scenario-idx'));
+                    currentScenario = scenariosDB[selectedDepartment][selectedLevel][idx];
+                    currentView = 'scenario';
+                    render();
+                });
+            });
+        }
+
+        function attachScenarioListEvents() {
+            document.getElementById('back-dept')?.addEventListener('click', () => {
+                currentView = 'department';
+                render();
+            });
+            document.getElementById('begin-scenario')?.addEventListener('click', () => {
+                currentQuestionIndex = 0;
+                userAnswers = [];
+                currentView = 'question';
+                render();
+            });
+        }
+
+        function attachQuestionEvents() {
+            let timeLeft = 20;
+            const timerText = document.getElementById('timer-text');
+            const timerSvg = document.getElementById('timer-svg');
+            const circumference = 2 * Math.PI * 36;
+            
+            if (activeTimer) clearInterval(activeTimer);
+            activeTimer = setInterval(() => {
+                timeLeft--;
+                if (timerText) timerText.textContent = timeLeft;
+                if (timerSvg) {
+                    const offset = circumference * (1 - timeLeft / 20);
+                    timerSvg.style.strokeDashoffset = offset;
+                }
+                if (timeLeft <= 0) {
+                    clearInterval(activeTimer);
+                    handleAnswer(null);
+                }
+            }, 1000);
+            
+            document.querySelectorAll('.option-card').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    clearInterval(activeTimer);
+                    const isOptimal = opt.getAttribute('data-opt-optimal') === 'true';
+                    const text = opt.getAttribute('data-opt-text');
+                    const reason = opt.getAttribute('data-opt-reason');
+                    const weight = isOptimal ? 100 : Math.floor(Math.random() * 40) + 30;
+                    handleAnswer({ text, weight, isOptimal, reason });
+                });
+            });
+            
+            function handleAnswer(answer) {
+                if (answer) {
+                    userAnswers.push(answer);
+                } else {
+                    userAnswers.push({ text: 'Time expired', weight: 0, isOptimal: false, reason: 'Time management is crucial in leadership' });
+                }
+                
+                if (currentQuestionIndex + 1 < currentScenario.questions.length) {
+                    currentQuestionIndex++;
+                    render();
+                } else {
+                    currentView = 'results';
+                    render();
+                }
+            }
+        }
+
+        function attachResultsEvents() {
+            document.getElementById('continue-btn')?.addEventListener('click', () => {
+                const score = Math.round((userAnswers.reduce((sum, a) => sum + (a.weight || 0), 0) / (userAnswers.length * 100)) * 100);
+                if (!userProgress.completedScenarios.includes(currentScenario.id)) {
+                    userProgress.completedScenarios.push(currentScenario.id);
+                    userProgress.scores[currentScenario.id] = score;
+                    userProgress.totalScore = (userProgress.totalScore + score) / userProgress.completedScenarios.length;
+                    userProgress.streak = (userProgress.streak || 0) + 1;
+                    saveProgress();
+                }
+                currentView = 'home';
+                render();
+            });
+            document.getElementById('retry-btn')?.addEventListener('click', () => {
+                currentQuestionIndex = 0;
+                userAnswers = [];
+                currentView = 'question';
+                render();
+            });
+        }
+
+        function attachAdminEvents() {
+            document.getElementById('admin-exit')?.addEventListener('click', () => {
+                currentView = 'home';
+                render();
+            });
+            
+            document.querySelectorAll('.admin-nav').forEach(nav => {
+                nav.addEventListener('click', () => {
+                    const tab = nav.getAttribute('data-tab');
+                    document.getElementById('users-panel').style.display = tab === 'users' ? 'block' : 'none';
+                    document.getElementById('scenarios-panel').style.display = tab === 'scenarios' ? 'block' : 'none';
+                    document.getElementById('add-panel').style.display = tab === 'add' ? 'block' : 'none';
+                });
+            });
+            
+            document.querySelectorAll('.delete-user').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const userId = btn.getAttribute('data-user-id');
+                    users = users.filter(u => u.id !== userId);
+                    localStorage.setItem('forax_users', JSON.stringify(users));
+                    render();
+                });
+            });
+            
+            document.querySelectorAll('.delete-scenario').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const dept = btn.getAttribute('data-dept');
+                    const level = btn.getAttribute('data-level');
+                    const title = btn.getAttribute('data-title');
+                    scenariosDB[dept][level] = scenariosDB[dept][level].filter(s => s.title !== title);
+                    render();
+                });
+            });
+            
+            let questionCount = 0;
+            document.getElementById('add-question')?.addEventListener('click', () => {
+                const container = document.getElementById('questions-list');
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question-item';
+                qDiv.style.background = '#fef3c7';
+                qDiv.style.padding = '16px';
+                qDiv.style.borderRadius = '16px';
+                qDiv.style.marginBottom = '16px';
+                qDiv.innerHTML = `
+                    <h4 style="color: #451a03;">Question ${questionCount + 1}</h4>
+                    <input type="text" class="q-text" placeholder="Question text" style="margin: 8px 0;">
+                    <div class="options-area">
+                        <input type="text" class="opt-text" placeholder="Option 1" style="margin-bottom: 4px;">
+                        <input type="text" class="opt-text" placeholder="Option 2" style="margin-bottom: 4px;">
+                        <input type="text" class="opt-text" placeholder="Option 3" style="margin-bottom: 4px;">
+                        <select class="optimal-select" style="margin: 8px 0;">
+                            <option value="0">Select Optimal Option</option>
+                            <option value="1">Option 1 is optimal</option>
+                            <option value="2">Option 2 is optimal</option>
+                            <option value="3">Option 3 is optimal</option>
+                        </select>
+                        <input type="text" class="reason-input" placeholder="Reason why optimal choice is best">
+                    </div>
+                    <button class="remove-question btn-outline" style="margin-top: 8px; padding: 4px 12px;">Remove</button>
+                `;
+                container.appendChild(qDiv);
+                questionCount++;
+                
+                qDiv.querySelector('.remove-question').addEventListener('click', () => {
+                    qDiv.remove();
+                    questionCount--;
+                });
+            });
+            
+            document.getElementById('save-scenario')?.addEventListener('click', () => {
+                const title = document.getElementById('new-title').value;
+                const description = document.getElementById('new-desc').value;
+                const department = document.getElementById('new-dept').value;
+                const level = document.getElementById('new-level').value;
+                
+                const questions = [];
+                document.querySelectorAll('.question-item').forEach((qItem, idx) => {
+                    const qText = qItem.querySelector('.q-text').value;
+                    const options = [];
+                    const optTexts = qItem.querySelectorAll('.opt-text');
+                    const optimalIdx = parseInt(qItem.querySelector('.optimal-select').value) - 1;
+                    const reason = qItem.querySelector('.reason-input').value;
+                    
+                    optTexts.forEach((opt, optIdx) => {
+                        if (opt.value) {
+                            options.push({
+                                text: opt.value,
+                                isOptimal: optIdx === optimalIdx,
+                                reason: optIdx === optimalIdx ? reason : ''
+                            });
+                        }
+                    });
+                    
+                    if (qText && options.length >= 2) {
+                        questions.push({ text: qText, options });
+                    }
+                });
+                
+                if (title && description && questions.length > 0) {
+                    const newScenario = {
+                        id: `custom_${Date.now()}`,
+                        title: title,
+                        description: description,
+                        questions: questions
+                    };
+                    if (!scenariosDB[department]) scenariosDB[department] = { senior: [], middle: [] };
+                    if (!scenariosDB[department][level]) scenariosDB[department][level] = [];
+                    scenariosDB[department][level].push(newScenario);
+                    alert('Scenario added successfully!');
+                    render();
+                } else {
+                    alert('Please fill all fields and add at least one question with 2+ options');
+                }
+            });
+        }
+
+        // Initialize
+        render();
+    </script>
+</body>
+</html>
